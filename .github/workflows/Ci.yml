@@ -31,4 +31,4 @@ jobs:
 
       - name: Execute Pytest Suite
         run: |
-          python -m pytest
+          python -m pytest LsaApp/Tests.py
