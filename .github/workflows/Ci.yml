@@ -1,0 +1,34 @@
+Name: HabotConnect Backend Continuous Integration Pipeline
+
+On:
+  Push:
+    Branches: [ Main, Master, Develop ]
+  PullRequest:
+    Branches: [ Main, Master, Develop ]
+
+Jobs:
+  AutomatedTestSuite:
+    Name: Run Pytest Unit And Integration Test Suite
+    RunsOn: ubuntu-latest
+
+    Steps:
+      - Name: Checkout Code Repository
+        Uses: actions/checkout@v3
+
+      - Name: Setup Python Runtime Environment
+        Uses: actions/setup-python@v4
+        With:
+          PythonVersion: '3.10'
+
+      - Name: Install Project Dependencies
+        Run: |
+          python -m pip install --upgrade pip
+          pip install -r Requirements.txt
+
+      - Name: Execute Database Migrations
+        Run: |
+          python Manage.py migrate
+
+      - Name: Execute Pytest Suite
+        Run: |
+          python -m pytest
