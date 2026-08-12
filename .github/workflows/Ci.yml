@@ -11,6 +11,9 @@ jobs:
     name: Run Pytest Unit And Integration Test Suite
     runs-on: ubuntu-latest
 
+    env:
+      DJANGO_SETTINGS_MODULE: HabotServer.Settings
+
     steps:
       - name: Checkout Code Repository
         uses: actions/checkout@v3
@@ -31,4 +34,4 @@ jobs:
 
       - name: Execute Pytest Suite
         run: |
-          python -m pytest LsaApp/Tests.py
+          python -m pytest --ds=HabotServer.Settings LsaApp/Tests.py
